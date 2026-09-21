@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /painel
+Disallow: /comprar
+Disallow: /entrar
+Sitemap: https://kg-sites.vercel.app/sitemap.xml
