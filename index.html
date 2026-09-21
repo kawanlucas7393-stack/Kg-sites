@@ -791,7 +791,7 @@ footer .bgfx .blob{opacity:.28}
       <a href="#inicio" data-nav="inicio">Início</a><a href="#sobre" data-nav="sobre">Sobre</a><a href="#sites" data-nav="sites">Sites e Valores</a><a href="#como-comprar" data-nav="como-comprar">Como Comprar</a><a href="#portfolio" data-nav="portfolio">Portfólio</a><a href="#depoimentos" data-nav="depoimentos">Depoimentos</a><a href="#contato" data-nav="contato">Contato</a>
     </nav>
     <div class="hdr-r">
-      <a class="hdr-login" data-login="header" href="/entrar" aria-label="Entrar na área do cliente"><svg class="ico"><use href="#i-user"/></svg><span class="lt">Entrar</span></a>
+      <a class="hdr-login" data-login="header" href="/sistema.html#/entrar" aria-label="Entrar na área do cliente"><svg class="ico"><use href="#i-user"/></svg><span class="lt">Entrar</span></a>
       <a class="wa-ico" data-channel="whatsapp" data-wa="geral" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"><svg class="ico ico-fill"><use href="#i-wa"/></svg><span class="live" data-live></span></a>
       <a class="btn btn-primary btn-sm" href="#sites">Quero meu site <svg class="ico ico-slide"><use href="#i-arrow-right"/></svg></a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
@@ -803,7 +803,7 @@ footer .bgfx .blob{opacity:.28}
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
   <div class="drawer-top"><b>Menu</b><button class="icbtn" id="drawerClose" type="button" aria-label="Fechar menu"><svg class="ico"><use href="#i-close"/></svg></button></div>
   <a class="dl" style="--i:0" href="#inicio">Início</a><a class="dl" style="--i:1" href="#sobre">Sobre</a><a class="dl" style="--i:2" href="#sites">Sites e Valores</a><a class="dl" style="--i:3" href="#como-comprar">Como Comprar</a><a class="dl" style="--i:4" href="#portfolio">Portfólio</a><a class="dl" style="--i:5" href="#depoimentos">Depoimentos</a><a class="dl" style="--i:6" href="#contato">Contato</a>
-  <a class="dl" data-login="drawer" style="--i:7" href="/entrar"><span class="lt">Entrar</span><svg class="ico"><use href="#i-user"/></svg></a>
+  <a class="dl" data-login="drawer" style="--i:7" href="/sistema.html#/entrar"><span class="lt">Entrar</span><svg class="ico"><use href="#i-user"/></svg></a>
   <a class="btn btn-primary" href="#sites">Quero meu site <svg class="ico ico-slide"><use href="#i-arrow-right"/></svg></a>
 </aside>
 
@@ -1006,7 +1006,7 @@ footer .bgfx .blob{opacity:.28}
         <p>Sites profissionais, modernos e responsivos para levar o seu negócio ao próximo nível.</p>
       </div>
       <nav class="f-col" data-reveal="fade" aria-label="Navegação do rodapé"><h4>Navegação</h4>
-        <ul><li><a href="#inicio">Início</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#sites">Sites e Valores</a></li><li><a href="#como-comprar">Como Comprar</a></li><li><a href="#portfolio">Portfólio</a></li><li><a href="#depoimentos">Depoimentos</a></li><li><a href="#contato">Contato</a></li><li><a data-login="footer" href="/entrar"><span class="lt">Área do cliente</span></a></li></ul>
+        <ul><li><a href="#inicio">Início</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#sites">Sites e Valores</a></li><li><a href="#como-comprar">Como Comprar</a></li><li><a href="#portfolio">Portfólio</a></li><li><a href="#depoimentos">Depoimentos</a></li><li><a href="#contato">Contato</a></li><li><a data-login="footer" href="/sistema.html#/entrar"><span class="lt">Área do cliente</span></a></li></ul>
       </nav>
       <div class="f-col" data-reveal="fade"><h4>Contato</h4>
         <div class="f-contact">
@@ -1026,7 +1026,7 @@ footer .bgfx .blob{opacity:.28}
     <a class="m" data-mail href="#"><svg class="ico"><use href="#i-mail"/></svg><span data-fill="email"></span></a>
     <button class="copy-btn" type="button" data-copy-key="email" data-copy-msg="E-mail copiado!"><svg class="ico"><use href="#i-copy"/></svg>Copiar</button>
   </div>
-  <div class="legal"><div class="container"><span>© <span id="year">2026</span> KG SITES — Design &amp; Tecnologia. Todos os direitos reservados.</span><a class="admin-dot" href="/admin" rel="nofollow noindex" aria-label="Acesso restrito"></a></div></div>
+  <div class="legal"><div class="container"><span>© <span id="year">2026</span> KG SITES — Design &amp; Tecnologia. Todos os direitos reservados.</span><a class="admin-dot" href="/sistema.html#/admin" rel="nofollow noindex" aria-label="Acesso restrito"></a></div></div>
 </footer>
 </div>
 
@@ -1389,7 +1389,7 @@ $$('.vcard .ib svg').forEach(function (svg) {
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-plan-id]'); if (!b) return;
   var p = D.planos.filter(function (x) { return x.id === b.dataset.planId; })[0]; if (!p) return;
-  if (D.features.compraOnline) { location.href = '/comprar?plano=' + encodeURIComponent(p.id); return; }
+  if (D.features.compraOnline) { location.href = '/sistema.html#/comprar?plano=' + encodeURIComponent(p.id); return; }
   /* Enquanto o sistema de compra (Parte 3) não está no ar, o pedido começa no WhatsApp. */
   var v = (p.prefixoPreco ? p.prefixoPreco + ' ' : '') + BRL.format(priceParts(p).valor);
   window.open(waLink('Olá! Quero o plano ' + p.nome + ' (' + v + ') da KG SITES.'), '_blank', 'noopener');
@@ -1730,7 +1730,7 @@ function loggedIn() { try { var x = JSON.parse(localStorage.getItem('kg-cliente'
 function applyLogin() {
   var on = loggedIn();
   $$('[data-login]').forEach(function (a) {
-    a.href = on ? '/painel' : '/entrar';
+    a.href = on ? '/sistema.html#/painel' : '/sistema.html#/entrar';
     var t = $('.lt', a); if (t) t.textContent = on ? 'Meu painel' : (a.dataset.login === 'footer' ? 'Área do cliente' : 'Entrar');
     a.setAttribute('aria-label', on ? 'Ir para o meu painel' : 'Entrar na área do cliente');
   });
