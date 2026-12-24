@@ -1,0 +1,5 @@
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.g button{padding:.6rem;min-height:4.5rem;border-radius:12px}.g svg{width:2.2rem;fill:#F6DCE9}
+#roda{width:14rem;height:14rem;margin:auto;border-radius:50%;border:6px solid #D6B77C;background:conic-gradient(#542477 0 60deg,#E9A9C9 0 120deg,#7299D8 0 180deg,#8061B5 0 240deg,#C6B3ED 0 300deg,#202B58 0);transition:transform 3s cubic-bezier(.1,.7,.1,1)}
+#rasp{position:relative;padding:2rem 1rem}#rasp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:12px}
+.ceu{position:relative;height:18rem;background:linear-gradient(#202B58,#392052);border-radius:1.2rem}.ceu button,.oculto{position:absolute;background:#D6B77C;box-shadow:0 0 14px #D6B77C;padding:0;width:26px;height:26px;clip-path:polygon(50% 0,63% 36%,100% 38%,70% 60%,82% 100%,50% 76%,18% 100%,30% 60%,0 38%,37% 36%)}
+.oculto{position:static;display:block;margin:.5rem 1rem .5rem auto;clip-path:path("M13 24C-6 11 6-4 13 6c7-10 19 5 0 18Z");background:#E9A9C9;opacity:.6}
