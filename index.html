@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nosso Cantinho</title>
+<meta name="claude:search" content="Site romântico em português com uma carta que se abre num envelope, contadores de tempo de namoro, linha do tempo, música do casal e carta de amor. Tons de roxo, lavanda, rosa e azul.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9FE;--a:#DCC5FF;--b:#FFE4F0;--ink:#542477;--card:#ffffffb8;--blue:#B9DBFF;--gold:#E9D5A5;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1233;--a:#3b1c5a;--b:#273A67;--ink:#f3e8ff;--card:#ffffff14;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1d1233;--a:#3b1c5a;--b:#273A67;--ink:#f3e8ff;--card:#ffffff14;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;font:500 1.2rem/1.65 'Cormorant Garamond',Georgia,serif;color:var(--ink);background:linear-gradient(160deg,var(--a),var(--b) 55%,var(--bg)) fixed,var(--bg);text-align:center}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2;margin:0 0 .5em}h1{font-size:clamp(3rem,14vw,5.5rem)}h2{font-size:2.5rem}
+section{max-width:40rem;margin:auto;padding:3rem 1.1rem}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:1.4rem;padding:1.3rem;margin:1rem 0;box-shadow:0 12px 30px #54247730;backdrop-filter:blur(10px)}
+button,.btn{font:600 1.15rem 'Cormorant Garamond',serif;border:0;border-radius:3rem;padding:.8rem 1.6rem;color:#fff;background:linear-gradient(100deg,#542477,#9B59D0,#b4487c,#273A67);box-shadow:0 6px 20px #9B59D066;cursor:pointer;text-decoration:none;display:inline-block}
+button:active,.btn:active{transform:scale(.95)}
+.env{position:relative;width:min(18rem,80vw);height:11rem;margin:2.5rem auto;perspective:800px;filter:drop-shadow(0 0 25px #9B59D088)}
+.env i{position:absolute;inset:0;background:linear-gradient(#f5e9ff,#DCC5FF);border-radius:.6rem}
+.env .flap{bottom:auto;height:60%;background:#c9a9f5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.2s;z-index:2}
+.env button{position:absolute;left:50%;top:60%;translate:-50% -50%;z-index:3;width:3.6rem;height:3.6rem;padding:0;border-radius:50%;font-size:1.6rem}
+.open .flap{transform:rotateX(180deg)}.open button{animation:glow 1s}
+@keyframes glow{50%{box-shadow:0 0 45px 20px #E9D5A5}}
+.paper{animation:rise 1.4s both;text-align:left}@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.95)}}
+.beat{font-size:5rem;display:inline-block;animation:beat 1.8s infinite;filter:drop-shadow(0 0 20px #9B59D0)}@keyframes beat{50%{transform:scale(1.12)}}
+.h{position:fixed;bottom:-2rem;pointer-events:none;animation:up 9s linear forwards;z-index:9}@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}.grid b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+nav{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;padding:.6rem;z-index:5}nav a,footer a{color:var(--ink)}
+.time{border-left:3px solid #9B59D0;padding-left:1rem;text-align:left}
+.letter{text-align:left}
+[hidden]{display:none!important}
+.calm *{animation:none!important;transition:none!important}.calm .h{display:none}
+@media(prefers-reduced-motion){*{animation:none!important;transition:none!important}.h{display:none}}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;aspect-ratio:1;margin:1rem 0;touch-action:none}#board:empty{display:none}#board div{background-size:300% 300%;border-radius:.4rem;cursor:grab}#board .sel{outline:4px solid #E9D5A5;transform:scale(.94)}#board.done{gap:0}
+#polas{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}#polas figure{margin:0;background:#fff;color:#542477;padding:.5rem .5rem .8rem;box-shadow:0 10px 22px #0004;rotate:-3deg;font:1.3rem 'Great Vibes',cursive;cursor:pointer;transition:.3s}#polas figure:nth-child(even){rotate:3deg;translate:0 1rem}#polas figure:hover{rotate:0deg;scale:1.04}#polas img{width:100%;aspect-ratio:1;object-fit:cover}
+dialog{border:0;border-radius:1rem;background:#1d1233;color:#fff;text-align:center;max-width:95vw}dialog figure{margin:0}dialog img{max-width:100%;max-height:65vh}
+</style><link rel="stylesheet" href="css/entrada.css"><link rel="stylesheet" href="css/livro.css"><link rel="stylesheet" href="css/mundo.css"><link rel="stylesheet" href="css/extra.css"><link rel="stylesheet" href="css/arte.css"></head><body>
+<main id="intro"><div id="ceu"></div>
+<h2>Existe uma história que merece ser guardada para sempre…</h2><p>Preparei algo especial para você, minha princesa.</p>
+<button id="envelope" aria-label="Abrir a carta">
+<svg class="fundo" viewBox="0 0 300 200"><rect width="300" height="200" rx="8" fill="#b9a2df"/></svg>
+<span class="carta"></span>
+<svg class="frente" viewBox="0 0 300 200"><defs><linearGradient id="pp" x2="1" y2="1"><stop stop-color="#F8F3FA"/><stop offset="1" stop-color="#C6B3ED"/></linearGradient></defs><path d="M0 0 150 112 300 0V192q0 8-8 8H8q-8 0-8-8Z" fill="url(#pp)"/><path d="M4 196 122 92M296 196 178 92M8 190H292" stroke="#D6B77C" fill="none"/></svg>
+<svg class="aba" viewBox="0 0 300 200"><path d="M0 0H300L162 116q-12 9-24 0Z" fill="#dccdf4" stroke="#D6B77C" stroke-width="2"/><path d="M28 7H272L150 108Z" fill="none" stroke="#D6B77C" stroke-dasharray="1 5"/></svg>
+<svg class="selo" viewBox="0 0 100 100"><defs><radialGradient id="cera" cx=".35" cy=".3"><stop stop-color="#b48be0"/><stop offset="1" stop-color="#542477"/></radialGradient></defs><path d="M50 3q17-2 25 9 19 4 19 23 10 15-1 30 0 21-21 23-12 15-30 8-21 6-28-13-17-10-10-29-7-19 11-29 6-20 25-17Z" fill="url(#cera)"/><circle cx="50" cy="50" r="33" fill="none" stroke="#D6B77C"/><path d="M50 71C20 52 29 27 50 41 71 27 80 52 50 71Z" fill="url(#cera)" stroke="#F6DCE9" stroke-width="2"/></svg>
+</button><p id="hint">Toque no envelope</p>
+<div id="first" hidden><div class="card paper">
+<p>Minha princesa, antes de você conhecer cada cantinho deste lugar, quero que saiba de uma coisa: preparei tudo isso pensando em você.</p>
+<p>Cada detalhe foi escolhido com carinho, porque você é uma pessoa muito especial na minha vida.</p>
+<p>Quero que você explore tudo com calma, minha linda, abra cada cartinha, descubra cada surpresa e encontre um pouquinho do amor que coloquei em cada detalhe.</p>
+<p>Esse pequeno universo é nosso, minha vida.</p>
+<p>Bem-vinda ao nosso cantinho, minha maravilhosa Sofia. ❤️</p>
+<p>Com amor, Kawan.</p></div>
+<button id="enter">Entrar no nosso cantinho</button></div>
+</main>
+
+<main id="site" hidden>
+<nav><a href="#contadores">Contadores</a><a href="#historia">História</a><a href="#musica">Música</a><a href="#livro">Livro</a><a href="#carta">Carta</a><a href="#abra">Cartinhas</a><a href="#puzzle">Quebra-cabeça</a><a href="#bau">Fotos</a></nav>
+<section><h1>Nosso Cantinho</h1><p><strong>Kawan e Sofia</strong></p><p>“Dois corações que se encontraram e decidiram escrever uma história juntos.”</p></section>
+<section id="contadores">
+<div class="card"><h2>Desde o dia em que nossos caminhos se encontraram</h2><div class="grid" id="c1"></div></div>
+<div class="card"><h2>Desde que começamos a escrever nossa história juntos</h2><div class="grid" id="c2"></div></div>
+</section>
+<section id="historia"><h2>Nossa história</h2>
+<div class="card time"><strong>17 de novembro de 2026 · Nosso primeiro encontro</strong><p>“Foi nesse dia que nossos caminhos se cruzaram. Talvez a gente ainda não imaginasse tudo o que estava por vir, mas ali começava uma história especial.”</p></div>
+<div class="card time"><strong>10 de dezembro de 2026 · Nosso namoro</strong><p>“Foi o começo oficial de uma história que queremos continuar escrevendo juntos. Um novo capítulo, cheio de sentimentos, sonhos e lembranças.”</p></div>
+</section>
+<section id="musica"><h2>Nossa música: Aliança</h2><div class="card">
+
+<p><button id="tocar">Ouvir nossa música, meu amor</button></p>
+<div class="letter">
+<p>Minha princesa, essa é a nossa música.</p>
+<p>Quero que cada vez que a gente escute essa canção, lembre de tudo o que estamos construindo.</p>
+<p>Quero que ela esteja presente nos nossos momentos especiais, nos nossos sonhos e naquele dia em que estivermos diante do altar, celebrando o nosso casamento.</p>
+<p>Que daqui a muitos anos, quando ouvirmos novamente essa música, possamos olhar um para o outro e perceber que continuamos escolhendo viver essa história.</p>
+<p>Que essa canção seja uma lembrança de hoje, uma promessa para amanhã e uma recordação para toda a vida.</p>
+<p>Essa música é nossa, minha linda. Hoje, no nosso casamento e para sempre. ❤️</p></div></div></section>
+<section id="carta"><h2>Nossa carta de amor</h2>
+<div class="env" id="env2"><i></i><i class="flap"></i><button id="seal2" aria-label="Abrir a carta de amor"><svg viewBox="0 0 24 24" width="28" fill="#F6DCE9"><path d="M12 21C-4 11 4-2 12 6c8-8 16 5 0 15Z"/></svg></button></div>
+<div class="card paper letter" id="love" hidden>
+<p><strong>❤️ Desde o primeiro olhar, eu escolhi você…</strong></p>
+<p>Meu amor, desde a primeira vez que te vi, algo dentro de mim mudou. Talvez naquele momento eu ainda não soubesse explicar o que estava sentindo, mas uma coisa era certa: eu havia me apaixonado por você. Seu jeito, seu sorriso, sua presença… tudo em você começou a ganhar um espaço especial dentro do meu coração.</p>
+<p>E hoje, olhando para nós dois, percebo que não quero que a nossa história seja apenas mais uma história de amor. Quero que seja uma daquelas que o tempo não apaga, que os anos não enfraquecem e que as dificuldades não conseguem destruir.</p>
+<p>Criei este cantinho especialmente para nós, para guardar um pouquinho do que sentimos, das nossas lembranças e de tudo aquilo que faz a nossa história ser única.</p>
+<p>Quero que, daqui a alguns anos, quando estivermos olhando para este site novamente, possamos sorrir ao lembrar de como tudo começou. Quero que a gente olhe para cada palavra, cada foto e cada lembrança e perceba o quanto crescemos, amadurecemos e construímos juntos.</p>
+<p>Quero que possamos olhar para trás e dizer: valeu a pena cada segundo, cada esforço, cada dificuldade e cada momento que escolhemos permanecer um ao lado do outro.</p>
+<p>Não sei exatamente o que o futuro nos reserva, mas sei o que desejo: quero viver muitos capítulos dessa história com você. Quero conhecer novos lugares ao seu lado, colecionar momentos, realizar sonhos, rir de coisas bobas e, principalmente, continuar tendo você como minha escolha.</p>
+<p>Se algum dia a vida ficar difícil, quero que este lugar nos lembre de onde viemos, do motivo pelo qual começamos e de todo amor que existe entre nós.</p>
+<p>E se um dia estivermos velhinhos, quero olhar nos seus olhos e dizer que aquela pessoa por quem me apaixonei lá no começo continua sendo a pessoa que eu escolheria em todas as minhas vidas.</p>
+<p>Você não é apenas alguém que entrou na minha vida. Você é alguém com quem eu quero construir minhas melhores lembranças.</p>
+<p>Que este site seja uma pequena cápsula do tempo do nosso amor, guardando não apenas quem somos hoje, mas também tudo aquilo que ainda vamos nos tornar.</p>
+<p>Eu te amo, meu amor. E se eu pudesse voltar naquele primeiro dia em que te vi, sabendo de tudo que viveríamos, eu me apaixonaria por você outra vez. ❤️</p>
+<p>Com todo o meu amor, hoje, amanhã e em todos os capítulos que ainda escreveremos juntos.</p>
+<p>Que o nosso futuro seja tão bonito quanto o amor que sentimos hoje.</p>
+<p><strong>UMA HISTÓRIA, DOIS CORAÇÕES, INÚMERAS LEMBRANÇAS. ❤</strong></p></div></section>
+<section id="puzzle"><h2>Nossa primeira foto</h2><div class="card"><p id="prog">Nossa primeira foto ainda vai chegar aqui</p><div id="board"></div><button id="again" hidden>Reiniciar</button><div id="win" class="letter" hidden><p>E aqui está uma das lembranças mais especiais da nossa história.</p><p>Minha princesa, essa imagem representa um pedacinho de tudo o que estamos construindo. Espero que, quando olharmos para ela daqui a muitos anos, possamos lembrar de como tudo começou e sentir a mesma felicidade.</p><p>Que essa seja apenas a primeira de muitas fotografias que ainda vamos guardar juntos. ❤️</p></div></div></section>
+<section id="bau"><h2>Nosso baú de lembranças</h2><button id="slides" hidden>Ver slideshow</button><div id="polas"><p>Nossas fotos vão morar aqui.</p></div></section>
+<dialog id="view"><figure><img alt=""><figcaption></figcaption></figure><button data-n="-1">‹</button> <button data-n="0">Fechar</button> <button data-n="1">›</button></dialog>
+<footer><section><p>Feito com amor por Kawan, para sua princesa Sofia. ❤️<br>Uma história, dois corações, inúmeras lembranças.</p>
+<p><a href="#" id="top">Voltar ao topo</a></p><button id="calm">Reduzir animações</button></section></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function heart(){if(document.body.classList.contains('calm'))return;const h=document.createElement('span');h.className='h';h.style.left=Math.random()*95+'%';document.body.append(h);setTimeout(()=>h.remove(),9000)}
+setInterval(heart,3500);
+const burst=()=>{for(let i=0;i<14;i++)setTimeout(heart,i*90)};
+function open(env,target){$(env).classList.add('open');burst();setTimeout(()=>{$(target).hidden=false},1200)}
+$('envelope').onclick=()=>{if($('envelope').classList.contains('aberto'))return;$('envelope').classList.add('aberto');$('hint').hidden=true;burst();setTimeout(()=>{$('first').hidden=false;$('first').scrollIntoView({behavior:'smooth'})},2300)};
+for(let i=0;i<45;i++){const e=document.createElement('i');e.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:'+Math.random()*3+'s';$('ceu').append(e)}
+$('seal2').onclick=()=>open('env2','love');
+$('enter').onclick=()=>{$('intro').classList.add('saindo');$('site').hidden=false;setTimeout(()=>$('intro').hidden=true,1300);scrollTo(0,0);burst()};
+$('tocar').onclick=e=>{const f=document.createElement('iframe');f.id='yt';f.allow='autoplay; encrypted-media';f.title='Aliança';f.src='https://www.youtube.com/embed/'+(e.target.dataset.v||'QtKQfNIl69o')+'?autoplay=1&playsinline=1';e.target.replaceWith(f)};
+$('top').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
+$('calm').onclick=e=>{const c=document.body.classList.toggle('calm');e.target.textContent=c?'Ativar animações':'Reduzir animações'};
+// Horário de São Paulo (UTC-3): datas tratadas como "relógio local" em UTC
+function add(d,m){const x=new Date(d);x.setUTCDate(1);x.setUTCMonth(x.getUTCMonth()+m);const last=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate();x.setUTCDate(Math.min(d.getUTCDate(),last));return x}
+function count(id,start){const now=new Date(Date.now()-3*36e5);const t=Math.max(0,(now-start)/1000|0);
+const v=[t/86400|0,(t/3600|0)%24,(t/60|0)%60,t%60],n=['dias','horas','minutos','segundos'];
+$(id).innerHTML=v.map((x,i)=>'<div><b>'+x+'</b>'+n[i]+'</div>').join('');
+if(now.getUTCDate()==start.getUTCDate()&&!$('site').hidden&&now.getUTCSeconds()%5==0)burst()}
+function tick(){count('c1',new Date(Date.UTC(2026,10,17,15,35)));count('c2',new Date(Date.UTC(2026,11,10,16,35)))}
+tick();setInterval(tick,1000);
+
+const URL_DB='https://rjmwevfyaqqqewcauojc.supabase.co',KEY='sb_publishable_quFb1mdE62VGrOVoHzXCAA_V5Vthqbu';
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;return e};
+const pars=t=>t.split(/\n+/).filter(x=>x.trim()).map(x=>el('p',x));
+const foto=p=>{const i=el('img');i.src=URL_DB+'/storage/v1/object/public/fotos/'+p;i.alt='';i.style.cssText='max-width:100%;border-radius:1rem';return i};
+async function carregar(){
+ const r=await fetch(URL_DB+'/rest/v1/itens?select=*&order=ordem,data,criado_em',{headers:{apikey:KEY}});
+ if(!r.ok)throw new Error(r.status);
+ const itens=await r.json(),de=s=>itens.filter(i=>i.secao===s);
+ const linha=de('linha_do_tempo').sort((a,b)=>String(a.data).localeCompare(String(b.data)));
+ if(linha.length){const sec=$('historia');sec.replaceChildren(el('h2','Nossa história'),...linha.map(i=>{const c=el('div','','card time');const d=i.data?new Date(i.data+'T12:00:00Z').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'';c.append(el('strong',[d,i.titulo].filter(Boolean).join(' · ')),...pars(i.texto||''));if(i.imagem_path)c.append(foto(i.imagem_path));return c}))}
+ for(const c of de('carta')){const t=(c.titulo||'').trim().toLowerCase();if(!c.texto)continue;
+  if(t==='entrada')document.querySelector('#first .paper').replaceChildren(...pars(c.texto));
+  if(t==='principal')$('love').replaceChildren(...pars(c.texto))}
+ const m=de('musica').pop();
+ if(m){const s=$('musica'),txt=m.texto||'',link=txt.match(/https:\/\/\S+/);
+  if(m.titulo)s.querySelector('h2').textContent='Nossa música: '+m.titulo;
+  if(link){const id=link[0].match(/(?:youtu\.be\/|v=)([\w-]{11})/);if(id)$('tocar').dataset.v=id[1]}
+  const msg=txt.replace(/https:\/\/\S+/,'').trim();if(msg)s.querySelector('.letter').replaceChildren(...pars(msg));
+  if(m.imagem_path)s.querySelector('.card').prepend(foto(m.imagem_path))}
+}
+carregar().catch(e=>console.warn('Sem conexão com o banco; mostrando o texto original.',e));
+</script><script>
+let fotos=[],atual=0,timer;
+const src=f=>URL_DB+'/storage/v1/object/public/fotos/'+f.imagem_path;
+const legenda=f=>[f.titulo,f.data&&f.data.split('-').reverse().join('/')].filter(Boolean).join(' · ');
+function ver(i){atual=(i+fotos.length)%fotos.length;const v=$('view');v.querySelector('img').src=src(fotos[atual]);v.querySelector('figcaption').textContent=[legenda(fotos[atual]),fotos[atual].texto].filter(Boolean).join(' — ');if(!v.open)v.showModal()}
+document.querySelectorAll('#view button').forEach(b=>b.onclick=()=>{clearInterval(timer);+b.dataset.n?ver(atual+ +b.dataset.n):$('view').close()});
+$('view').onclose=()=>clearInterval(timer);
+$('slides').onclick=()=>{ver(0);timer=setInterval(()=>ver(atual+1),3500)};
+let pecas=[],sel=null;
+function montar(url){pecas=[0,1,2,3,4,5,6,7,8];do pecas.sort(()=>Math.random()-.5);while(pecas.every((p,i)=>p==i));sel=null;$('win').hidden=true;$('board').className='';$('again').hidden=false;$('again').onclick=()=>montar(url);desenhar(url)}
+function desenhar(url){const ok=pecas.filter((p,i)=>p==i).length;$('prog').textContent=ok+' de 9 peças no lugar. Arraste ou toque em duas para trocar.';
+$('board').replaceChildren(...pecas.map((p,i)=>{const d=el('div','',sel===i?'sel':'');d.dataset.i=i;d.style.backgroundImage='url("'+url+'")';d.style.backgroundPosition=(p%3*50)+'% '+((p/3|0)*50)+'%';
+d.onpointerdown=e=>{if(ok==9)return;e.preventDefault();d.releasePointerCapture(e.pointerId);if(sel===null){sel=i;desenhar(url)}else trocar(i,url)};return d}));
+if(ok==9){$('board').className='done';$('win').hidden=false;burst()}}
+function trocar(i,url){[pecas[sel],pecas[i]]=[pecas[i],pecas[sel]];sel=null;desenhar(url)}
+addEventListener('pointerup',e=>{const t=document.elementFromPoint(e.clientX,e.clientY);if(sel!==null&&t&&t.parentNode===$('board')&&+t.dataset.i!==sel)trocar(+t.dataset.i,t.style.backgroundImage.slice(5,-2))});
+fetch(URL_DB+'/rest/v1/itens?secao=eq.foto&imagem_path=not.is.null&select=*&order=data,criado_em',{headers:{apikey:KEY}}).then(r=>r.ok?r.json():[]).then(l=>{fotos=l;if(!l.length)return;$('slides').hidden=false;
+$('polas').replaceChildren(...l.map((f,i)=>{const g=el('figure'),im=el('img');im.src=src(f);im.alt=f.titulo||'Nossa foto';g.append(im,el('figcaption',legenda(f)||''));g.onclick=()=>ver(i);return g}));
+montar(src(l.find(f=>(f.titulo||'').toLowerCase()==='primeira')||l[0]))}).catch(console.warn);
+</script><script src="js/cartas.js"></script><script src="js/livro.js"></script><script src="js/mundo.js"></script><script src="js/extra.js"></script><script src="js/arte.js"></script></body></html>
